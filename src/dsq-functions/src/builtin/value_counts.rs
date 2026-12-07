@@ -84,7 +84,7 @@ pub fn builtin_value_counts(args: &[Value]) -> Result<Value> {
                 .collect();
 
             if sort {
-                results.sort_by(|a, b| b.1.cmp(&a.1));
+                results.sort_by_key(|r| std::cmp::Reverse(r.1));
             }
 
             // Convert to DataFrame with two columns: value and count
@@ -144,7 +144,7 @@ pub fn builtin_value_counts(args: &[Value]) -> Result<Value> {
                 .collect();
 
             if sort {
-                results.sort_by(|a, b| b.1.cmp(&a.1));
+                results.sort_by_key(|r| std::cmp::Reverse(r.1));
             }
 
             let values: Vec<String> = results
@@ -194,7 +194,7 @@ pub fn builtin_value_counts(args: &[Value]) -> Result<Value> {
                 .collect();
 
             if sort {
-                results.sort_by(|a, b| b.1.cmp(&a.1));
+                results.sort_by_key(|r| std::cmp::Reverse(r.1));
             }
 
             let values: Vec<String> = results
