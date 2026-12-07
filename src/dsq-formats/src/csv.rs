@@ -204,7 +204,7 @@ impl<R: Read> CsvReader<R> {
         }
 
         // Count potential separators
-        let separators = [b',', b'\t', b';', b'|'];
+        let separators = *b",\t;|";
         let mut separator_counts = std::collections::HashMap::new();
 
         for sep in separators {
@@ -756,7 +756,7 @@ pub fn detect_csv_dialect<R: Read>(mut reader: R) -> Result<DsqCsvReadOptions> {
     }
 
     // Detect separator
-    let separators = [b',', b'\t', b';', b'|'];
+    let separators = *b",\t;|";
     let mut separator_scores = std::collections::HashMap::new();
 
     for &sep in &separators {
@@ -780,7 +780,7 @@ pub fn detect_csv_dialect<R: Read>(mut reader: R) -> Result<DsqCsvReadOptions> {
         .unwrap_or(b',');
 
     // Detect quote character
-    let quote_chars = [b'"', b'\''];
+    let quote_chars = *b"\"'";
     let mut quote_char = None;
 
     for &quote in &quote_chars {
