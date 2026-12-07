@@ -2,8 +2,12 @@
 
 [advisories]
 ignore = [
-    # RUSTSEC-2025-0003: fast-float vulnerability
-    # This is a transitive dependency of polars 0.35.4 and there is no fixed version available.
-    # polars pins fast-float 0.2.0 and the fix is not yet released upstream.
-    "RUSTSEC-2025-0003",
+    # RUSTSEC-2026-0194, RUSTSEC-2026-0195: quick-xml < 0.41 (quadratic attribute
+    # check; unbounded NsReader namespace allocation). Both are denial-of-service
+    # issues reachable only when parsing XML responses from a cloud object store.
+    # Transitive via polars -> object_store 0.12 (quick-xml ^0.38). Even polars
+    # 0.55 uses object_store 0.13 (quick-xml ^0.39), so no polars release pulls
+    # in a fixed version yet. Remove once polars moves to object_store >= 0.14.1.
+    "RUSTSEC-2026-0194",
+    "RUSTSEC-2026-0195",
 ]
