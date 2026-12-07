@@ -46,7 +46,7 @@ Computes the Relative Strength Index momentum indicator.
 - `prices`: Array of price values
 - `period`: Period for RSI calculation (default: 14)
 
-**Returns**: Array of RSI values (0-100)
+**Returns**: Array of RSI values (0-100), the same length as `prices`. Uses Wilder smoothing, matching TA-Lib. The first `period` entries are `null`.
 
 **Example**:
 ```
@@ -130,7 +130,7 @@ Computes the Average True Range volatility indicator.
 - `close`: Array of close prices
 - `period`: Period for ATR calculation (default: 14)
 
-**Returns**: Array of ATR values
+**Returns**: Array of ATR values, the same length as the inputs. Uses Wilder smoothing, matching TA-Lib. The first `period` entries are `null`.
 
 **Example**:
 ```
